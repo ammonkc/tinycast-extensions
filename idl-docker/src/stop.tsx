@@ -4,6 +4,7 @@ import {
   Detail,
   Icon,
   List,
+  showHUD,
   showToast,
   Toast,
   useNavigation,
@@ -49,11 +50,9 @@ function OutputView({ worktree }: { worktree: string }) {
             succeeded ? `✅ ${message}` : `❌ ${message}`,
           ]);
 
-          await showToast({
-            style: succeeded ? Toast.Style.Success : Toast.Style.Failure,
-            title: succeeded ? "✅ Containers stopped" : "❌ Failed to stop",
-            message: worktree,
-          });
+          await showHUD(
+            `${succeeded ? "✅ Containers stopped" : "❌ Failed to stop"} — ${worktree}`,
+          );
         },
       },
     );
